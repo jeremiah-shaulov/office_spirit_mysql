@@ -3,7 +3,7 @@
 [Documentation Index](../README.md)
 
 ```ts
-import {MysqlType} from "jsr:@shaulov/office-spirit-mysql@0.29.1"
+import {MysqlType} from "jsr:@shaulov/office-spirit-mysql@1.0.0"
 ```
 
 #### MYSQL\_TYPE\_DECIMAL = <mark>0</mark>
