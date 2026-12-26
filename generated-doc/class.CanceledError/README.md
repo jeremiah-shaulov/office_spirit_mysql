@@ -3,7 +3,7 @@
 [Documentation Index](../README.md)
 
 ```ts
-import {CanceledError} from "jsr:@shaulov/office-spirit-mysql@1.0.0"
+import {CanceledError} from "jsr:@shaulov/office-spirit-mysql@1.0.1"
 ```
 
 end() called during operation.

@@ -3,7 +3,7 @@
 [Documentation Index](../README.md)
 
 ```ts
-import {ServerDisconnectedError} from "jsr:@shaulov/office-spirit-mysql@1.0.0"
+import {ServerDisconnectedError} from "jsr:@shaulov/office-spirit-mysql@1.0.1"
 ```
 
 Server didn't respond properly.

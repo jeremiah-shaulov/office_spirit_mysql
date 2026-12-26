@@ -3,7 +3,7 @@
 [Documentation Index](../README.md)
 
 ```ts
-import {ColumnFlags} from "jsr:@shaulov/office-spirit-mysql@1.0.0"
+import {ColumnFlags} from "jsr:@shaulov/office-spirit-mysql@1.0.1"
 ```
 
 #### NOT\_NULL = <mark>1</mark>

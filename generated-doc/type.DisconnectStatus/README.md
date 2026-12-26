@@ -3,7 +3,7 @@
 [Documentation Index](../README.md)
 
 ```ts
-import {DisconnectStatus} from "jsr:@shaulov/office-spirit-mysql@1.0.0"
+import {DisconnectStatus} from "jsr:@shaulov/office-spirit-mysql@1.0.1"
 ```
 
 Object that [MyConn.forceImmediateDisconnect()](../class.MyConn/README.md#-forceimmediatedisconnectnorollbackcurxa-booleanfalse-nokillcurquery-booleanfalse-disconnectstatus) returns.

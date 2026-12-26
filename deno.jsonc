@@ -1,5 +1,5 @@
 {	"name": "@shaulov/office-spirit-mysql",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"license": "MIT",
 	"minimumDependencyAge": "0",
 	"exports": "./mod.ts"

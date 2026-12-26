@@ -1,6 +1,6 @@
 <!--
 	This file is generated with the following command:
-	deno run --allow-all https://raw.githubusercontent.com/jeremiah-shaulov/tsa/v0.0.57/tsa.ts doc-md --outFile=README.md --outUrl=https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md --importUrl=jsr:@shaulov/office-spirit-mysql@1.0.0 mod.ts
+	deno run --allow-all https://raw.githubusercontent.com/jeremiah-shaulov/tsa/v0.0.57/tsa.ts doc-md --outFile=README.md --outUrl=https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md --importUrl=jsr:@shaulov/office-spirit-mysql@1.0.1 mod.ts
 -->
 
 # office_spirit_mysql - MySQL and MariaDB driver for Deno.
@@ -27,14 +27,14 @@ Basic example:
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-p9mn>/' > /tmp/example-p9mn.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-p9mn>/' > /tmp/example-p9mn.ts
 // deno run --allow-env --allow-net /tmp/example-p9mn.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
 // Create a connections pool. This is the only way in this library to create server connections
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 
 // Get a connection object. The actual TCP connection will be established on the first query
 using conn = pool.getConn();
@@ -168,7 +168,7 @@ The server certificate is validated against the operating system root certificat
 If the server has a self-signed certificate, or a certificate issued by your private CA, provide the CA certificate in the [tlsCaCert](generated-doc/class.Dsn/README.md#-accessor-tlscacert-string) parameter:
 
 ```ts
-import {MyPool, Dsn} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool, Dsn} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
 const dsn = new Dsn(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
 dsn.tlsCaCert = await Deno.readTextFile('/path/to/ca.pem'); // setting this also enables `tls`
@@ -201,18 +201,18 @@ Another way of using connections is by calling [pool.forConn()](generated-doc/cl
 The following is essentially the same:
 
 ```ts
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 using conn = pool.getConn();
 const version = await conn.queryCol("SELECT Version()").first();
 console.log(version);
 ```
 And:
 ```ts
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 const version = await pool.forConn
 (	async conn =>
 	{	const version = await conn.queryCol("SELECT Version()").first();
@@ -224,9 +224,9 @@ console.log(version);
 
 If the promise that [pool.forConn()](generated-doc/class.MyPool/README.md#-forconntcallback-conn-myconn--promiset-dsn-dsn--string-promiset) returns is not explicitly awaited for, it will be awaited for when the pool is disposed, so the following is also equivalent:
 ```ts
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 pool.forConn
 (	async conn =>
 	{	const version = await conn.queryCol("SELECT Version()").first();
@@ -276,15 +276,15 @@ With `true` second argument, always new connection is returned. Otherwise, if th
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-65ya>/' > /tmp/example-65ya.ts
+// export DSN='mysql://root:hello@localhost?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-65ya>/' > /tmp/example-65ya.ts
 // deno run --allow-env --allow-net /tmp/example-65ya.ts
 
-import {MyPool, Dsn} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool, Dsn} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 import {assert} from 'jsr:@std/assert@1.0.19/assert';
 import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
 
-const dsn1 = new Dsn(Deno.env.get('DSN') || 'mysql://root:hello@localhost');
+const dsn1 = new Dsn(Deno.env.get('DSN') || 'mysql://root:hello@localhost?allowPublicKeyRetrieval');
 const dsn2 = new Dsn(dsn1); // copy
 dsn2.schema = 'information_schema'; // change schema
 
@@ -339,13 +339,13 @@ You can read all the rows with [Resultsets.all()](generated-doc/class.Resultsets
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-pf4z>/' > /tmp/example-pf4z.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-pf4z>/' > /tmp/example-pf4z.ts
 // deno run --allow-env --allow-net /tmp/example-pf4z.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 using conn = pool.getConn();
 
 await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, message text)");
@@ -366,13 +366,13 @@ And it skips all further rows, if they exist.
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-ksv8>/' > /tmp/example-ksv8.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-ksv8>/' > /tmp/example-ksv8.ts
 // deno run --allow-env --allow-net /tmp/example-ksv8.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 using conn = pool.getConn();
 
 await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, message text)");
@@ -393,13 +393,13 @@ You can iterate the resultset ([ResultsetsPromise](generated-doc/class.Resultset
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-rlut>/' > /tmp/example-rlut.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-rlut>/' > /tmp/example-rlut.ts
 // deno run --allow-env --allow-net /tmp/example-rlut.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 using conn = pool.getConn();
 
 await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, message text)");
@@ -427,14 +427,14 @@ For example, using `queryCol().first()` you can get the result of `SELECT Count(
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-ajdy>/' > /tmp/example-ajdy.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-ajdy>/' > /tmp/example-ajdy.ts
 // deno run --allow-env --allow-net /tmp/example-ajdy.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 using conn = pool.getConn();
 
 await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, message text)");
@@ -479,14 +479,14 @@ By default `query*()` functions produce rows where each column is of `ColumnValu
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-7bvr>/' > /tmp/example-7bvr.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-7bvr>/' > /tmp/example-7bvr.ts
 // deno run --allow-env --allow-net /tmp/example-7bvr.ts
 
-import {MyPool, ColumnValue} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool, ColumnValue} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 using conn = pool.getConn();
 
 await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, message text)");
@@ -509,14 +509,14 @@ If you're sure about column types, you can override the column type with `any` (
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-dbu0>/' > /tmp/example-dbu0.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-dbu0>/' > /tmp/example-dbu0.ts
 // deno run --allow-env --allow-net /tmp/example-dbu0.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 using conn = pool.getConn();
 
 await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, message text)");
@@ -615,13 +615,13 @@ Consider the following example:
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-2dm1>/' > /tmp/example-2dm1.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-2dm1>/' > /tmp/example-2dm1.ts
 // deno run --allow-env --allow-net /tmp/example-2dm1.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 using conn = pool.getConn();
 
 await conn.query("SET time_zone = 'UTC'");
@@ -638,13 +638,13 @@ But with `correctDates` parameter set 2 equal dates are always printed, because 
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-aymx>/' > /tmp/example-aymx.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-aymx>/' > /tmp/example-aymx.ts
 // deno run --allow-env --allow-net /tmp/example-aymx.ts
 
-import {Dsn, MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {Dsn, MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-const dsn = new Dsn(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+const dsn = new Dsn(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 dsn.correctDates = true; // THE DIFFERENCE IS HERE
 await using pool = new MyPool(dsn);
 using conn = pool.getConn();
@@ -675,13 +675,13 @@ MySQL supports up to 2**16-1 = 65535 placeholders.
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-10go>/' > /tmp/example-10go.ts
+// export DSN="mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'"
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-10go>/' > /tmp/example-10go.ts
 // deno run --allow-env --allow-net /tmp/example-10go.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || "mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'");
 using conn = pool.getConn();
 
 await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, `time` timestamp, message text)");
@@ -699,13 +699,13 @@ Parameter names will override session variables with the same names.
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-1f17>/' > /tmp/example-1f17.ts
+// export DSN="mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'"
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-1f17>/' > /tmp/example-1f17.ts
 // deno run --allow-env --allow-net /tmp/example-1f17.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || "mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'");
 using conn = pool.getConn();
 
 await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, `time` timestamp, message text)");
@@ -749,11 +749,11 @@ Example:
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-855m>/' > /tmp/example-855m.ts
+// export DSN="mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'"
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-855m>/' > /tmp/example-855m.ts
 // deno run --allow-env --allow-net /tmp/example-855m.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
 // 1. Define the generator
 
@@ -784,7 +784,7 @@ class SqlSelectGenerator
 
 // 2. Use the generator
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || "mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'");
 using conn = pool.getConn();
 
 await conn.query("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, `time` timestamp, message text)");
@@ -815,16 +815,16 @@ However preparing SQL statement once (see [MySQL binary protocol](#mysql-binary-
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-t6u5>/' > /tmp/example-t6u5.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-t6u5>/' > /tmp/example-t6u5.ts
 // deno run --allow-env --allow-net /tmp/example-t6u5.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
 const N_ROWS = 100;
 const N_QUERIES = 800;
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 using conn = pool.getConn();
 
 // CREATE DATABASE
@@ -924,14 +924,14 @@ The returned object must be asynchronously disposed to free the prepared stateme
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-wr6k>/' > /tmp/example-wr6k.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-wr6k>/' > /tmp/example-wr6k.ts
 // deno run --allow-env --allow-net /tmp/example-wr6k.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 using conn = pool.getConn();
 
 // CREATE TABLE
@@ -983,13 +983,13 @@ This library tries to have everything needed in real life usage. It's possible t
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-np7j>/' > /tmp/example-np7j.ts
+// export DSN="mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'"
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-np7j>/' > /tmp/example-np7j.ts
 // deno run --allow-env --allow-net /tmp/example-np7j.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || "mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'");
 using conn = pool.getConn();
 
 await conn.query("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, `time` timestamp, message text)");
@@ -1007,13 +1007,13 @@ Query parameter values can be of various types, including `ReadableStream<Uint8A
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-7xum>/' > /tmp/example-7xum.ts
+// export DSN="mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'"
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-7xum>/' > /tmp/example-7xum.ts
 // deno run --allow-env --allow-net /tmp/example-7xum.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || "mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'");
 using conn = pool.getConn();
 
 await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, `time` timestamp, message text)");
@@ -1046,13 +1046,13 @@ This allows to read SQL from files.
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-h9zl>/' > /tmp/example-h9zl.ts
+// export DSN="mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'"
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-h9zl>/' > /tmp/example-h9zl.ts
 // deno run --allow-env --allow-net /tmp/example-h9zl.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || "mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'");
 using conn = pool.getConn();
 
 const filename = await Deno.makeTempFile();
@@ -1086,14 +1086,14 @@ Therefore the handler must strictly validate the filename against an allowlist o
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-khw0>/' > /tmp/example-khw0.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-khw0>/' > /tmp/example-khw0.ts
 // deno run --allow-env --allow-net /tmp/example-khw0.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 import {dirname} from 'jsr:@std/path@1.0.8';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 
 // Set handler for LOAD DATA LOCAL INFILE queries
 const ALLOWED_DIRS = ['/tmp'];
@@ -1173,14 +1173,14 @@ And you must read or discard all the resultsets before being able to issue next 
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-rjwg>/' > /tmp/example-rjwg.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-rjwg>/' > /tmp/example-rjwg.ts
 // deno run --allow-env --allow-net /tmp/example-rjwg.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 using conn = pool.getConn();
 
 const resultsets = await conn.queries
@@ -1257,14 +1257,14 @@ By default no SQL is logged. If you set `sqlLogger` to `true`, a default logger 
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-c5vl>/' > /tmp/example-c5vl.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-c5vl>/' > /tmp/example-c5vl.ts
 // deno run --allow-env --allow-net /tmp/example-c5vl.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 using conn = pool.getConn();
 
 // Enable SQL logger
@@ -1365,23 +1365,20 @@ Here is how to subclass `SqlLogToWritable` to log to a file:
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-mbya>/' > /tmp/example-mbya.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-mbya>/' > /tmp/example-mbya.ts
 // deno run --allow-env --allow-net --allow-write /tmp/example-mbya.ts
 
-import {MyPool, SqlLogToWritable} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool, SqlLogToWritable} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 
 const LOG_FILE = '/tmp/sql.log';
 
 class SqlLogToFile extends SqlLogToWritable
-{	protected disposable: Disposable;
-
-	private constructor(fileLike: {readonly writable: WritableStream<Uint8Array>} & Disposable, withColor=false)
+{	private constructor(protected fileLike: {readonly writable: WritableStream<Uint8Array>} & Disposable, withColor=false)
 	{	super(fileLike.writable, withColor);
-		this.disposable = fileLike;
 	}
 
 	static async inst(path: string|URL, withColor=false)
@@ -1389,12 +1386,12 @@ class SqlLogToFile extends SqlLogToWritable
 		return new SqlLogToFile(fd, withColor);
 	}
 
-	async dispose()
+	override async dispose()
 	{	try
 		{	await super.dispose();
 		}
 		finally
-		{	this.disposable[Symbol.dispose]();
+		{	await this.fileLike.writable.close();
 		}
 	}
 }
@@ -1486,13 +1483,13 @@ To start a regular transaction call [MyConn.startTrx()](generated-doc/class.MyCo
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-y5hf>/' > /tmp/example-y5hf.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-y5hf>/' > /tmp/example-y5hf.ts
 // deno run --allow-env --allow-net /tmp/example-y5hf.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 using conn = pool.getConn();
 
 // CREATE DATABASE
@@ -1645,7 +1642,7 @@ GRANT XA_RECOVER_ADMIN ON *.* TO manager@localhost;
 ```
 
 ```ts
-import {MyPool, Dsn} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool, Dsn} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
 const dsn1 = new Dsn('mysql://app:app@localhost/test1');
 const dsn2 = new Dsn('mysql://app:app@localhost/test2');
@@ -1691,13 +1688,13 @@ This library provides a function that does this for you:
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-jrt0>/' > /tmp/example-jrt0.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-jrt0>/' > /tmp/example-jrt0.ts
 // deno run --allow-env --allow-net /tmp/example-jrt0.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 
 const startTime = Date.now();
 
@@ -1718,13 +1715,13 @@ Or you can do this on session level by calling [MySession.forceImmediateDisconne
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-hwat>/' > /tmp/example-hwat.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-hwat>/' > /tmp/example-hwat.ts
 // deno run --allow-env --allow-net /tmp/example-hwat.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 
 const startTime = Date.now();
 
@@ -1752,13 +1749,13 @@ To get the status, use [MyPool.getStatus()](generated-doc/class.MyPool/README.md
 
 ```ts
 // To download and run this example:
-// export DSN='mysql://root:hello@localhost/tests'
-// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.0/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-w4qu>/' > /tmp/example-w4qu.ts
+// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
+// curl 'https://raw.githubusercontent.com/jeremiah-shaulov/office_spirit_mysql/1.0.1/README.md' | perl -ne 's/^> //; $y=$1 if /^```(.)?/; print $_ if $y&&$m; $m=$y&&$m+/<example-w4qu>/' > /tmp/example-w4qu.ts
 // deno run --allow-env --allow-net /tmp/example-w4qu.ts
 
-import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.0';
+import {MyPool} from 'jsr:@shaulov/office-spirit-mysql@1.0.1';
 
-await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 
 {	using conn = pool.getConn();
 	await conn.connect();

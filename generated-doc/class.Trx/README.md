@@ -3,7 +3,7 @@
 [Documentation Index](../README.md)
 
 ```ts
-import {Trx} from "jsr:@shaulov/office-spirit-mysql@1.0.0"
+import {Trx} from "jsr:@shaulov/office-spirit-mysql@1.0.1"
 ```
 
 Represents a started transaction.

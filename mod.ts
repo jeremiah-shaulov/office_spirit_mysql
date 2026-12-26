@@ -18,13 +18,13 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 
 	// Create a connections pool. This is the only way in this library to create server connections
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 
 	// Get a connection object. The actual TCP connection will be established on the first query
 	using conn = pool.getConn();
@@ -184,7 +184,7 @@
 	```ts
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	using conn = pool.getConn();
 	const version = await conn.queryCol("SELECT Version()").first();
 	console.log(version);
@@ -193,7 +193,7 @@
 	```ts
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	const version = await pool.forConn
 	(	async conn =>
 		{	const version = await conn.queryCol("SELECT Version()").first();
@@ -207,7 +207,7 @@
 	```ts
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	pool.forConn
 	(	async conn =>
 		{	const version = await conn.queryCol("SELECT Version()").first();
@@ -257,14 +257,14 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool, Dsn} from './mod.ts';
 	import {assert} from 'jsr:@std/assert@1.0.19/assert';
 	import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
 
-	const dsn1 = new Dsn(Deno.env.get('DSN') || 'mysql://root:hello@localhost');
+	const dsn1 = new Dsn(Deno.env.get('DSN') || 'mysql://root:hello@localhost?allowPublicKeyRetrieval');
 	const dsn2 = new Dsn(dsn1); // copy
 	dsn2.schema = 'information_schema'; // change schema
 
@@ -319,12 +319,12 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	using conn = pool.getConn();
 
 	await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, message text)");
@@ -345,12 +345,12 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	using conn = pool.getConn();
 
 	await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, message text)");
@@ -371,12 +371,12 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	using conn = pool.getConn();
 
 	await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, message text)");
@@ -404,13 +404,13 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 	import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	using conn = pool.getConn();
 
 	await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, message text)");
@@ -455,13 +455,13 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool, ColumnValue} from './mod.ts';
 	import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	using conn = pool.getConn();
 
 	await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, message text)");
@@ -484,13 +484,13 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 	import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	using conn = pool.getConn();
 
 	await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, message text)");
@@ -589,12 +589,12 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	using conn = pool.getConn();
 
 	await conn.query("SET time_zone = 'UTC'");
@@ -611,12 +611,12 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {Dsn, MyPool} from './mod.ts';
 
-	const dsn = new Dsn(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	const dsn = new Dsn(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	dsn.correctDates = true; // THE DIFFERENCE IS HERE
 	await using pool = new MyPool(dsn);
 	using conn = pool.getConn();
@@ -647,12 +647,12 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN="mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'"
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || "mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'");
 	using conn = pool.getConn();
 
 	await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, `time` timestamp, message text)");
@@ -670,12 +670,12 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN="mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'"
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || "mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'");
 	using conn = pool.getConn();
 
 	await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, `time` timestamp, message text)");
@@ -719,7 +719,7 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN="mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'"
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
@@ -753,7 +753,7 @@
 
 	// 2. Use the generator
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || "mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'");
 	using conn = pool.getConn();
 
 	await conn.query("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, `time` timestamp, message text)");
@@ -784,7 +784,7 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
@@ -792,7 +792,7 @@
 	const N_ROWS = 100;
 	const N_QUERIES = 800;
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	using conn = pool.getConn();
 
 	// CREATE DATABASE
@@ -892,13 +892,13 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 	import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	using conn = pool.getConn();
 
 	// CREATE TABLE
@@ -950,12 +950,12 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN="mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'"
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || "mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'");
 	using conn = pool.getConn();
 
 	await conn.query("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, `time` timestamp, message text)");
@@ -973,12 +973,12 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN="mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'"
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || "mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'");
 	using conn = pool.getConn();
 
 	await conn.queryVoid("CREATE TEMPORARY TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, `time` timestamp, message text)");
@@ -1011,12 +1011,12 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN="mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'"
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || "mysql://root:hello@localhost/tests?allowPublicKeyRetrieval#SET time_zone = 'UTC'");
 	using conn = pool.getConn();
 
 	const filename = await Deno.makeTempFile();
@@ -1050,13 +1050,13 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 	import {dirname} from 'jsr:@std/path@1.0.8';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 
 	// Set handler for LOAD DATA LOCAL INFILE queries
 	const ALLOWED_DIRS = ['/tmp'];
@@ -1136,13 +1136,13 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 	import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	using conn = pool.getConn();
 
 	const resultsets = await conn.queries
@@ -1219,13 +1219,13 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 	import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	using conn = pool.getConn();
 
 	// Enable SQL logger
@@ -1326,62 +1326,59 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net --allow-write example.ts
 
 	import {MyPool, SqlLogToWritable} from './mod.ts';
 	import {assertEquals} from 'jsr:@std/assert@1.0.19/equals';
-
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
-
+	
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
+	
 	const LOG_FILE = '/tmp/sql.log';
-
+	
 	class SqlLogToFile extends SqlLogToWritable
-	{	protected disposable: Disposable;
-
-		private constructor(fileLike: {readonly writable: WritableStream<Uint8Array>} & Disposable, withColor=false)
+	{	private constructor(protected fileLike: {readonly writable: WritableStream<Uint8Array>} & Disposable, withColor=false)
 		{	super(fileLike.writable, withColor);
-			this.disposable = fileLike;
 		}
-
+	
 		static async inst(path: string|URL, withColor=false)
 		{	const fd = await Deno.open(path, {write: true, create: true, truncate: true});
 			return new SqlLogToFile(fd, withColor);
 		}
-
-		async dispose()
+	
+		override async dispose()
 		{	try
 			{	await super.dispose();
 			}
 			finally
-			{	this.disposable[Symbol.dispose]();
+			{	await this.fileLike.writable.close();
 			}
 		}
 	}
-
+	
 	using conn = pool.getConn();
-
+	
 	// Enable SQL logger
 	conn.setSqlLogger(await SqlLogToFile.inst(LOG_FILE, !Deno.noColor));
-
+	
 	// CREATE DATABASE
 	await conn.query("DROP DATABASE IF EXISTS test1");
 	await conn.query("CREATE DATABASE `test1`");
-
+	
 	// USE
 	conn.use("test1");
-
+	
 	// CREATE TABLE
 	await conn.query("CREATE TABLE t_log (id integer PRIMARY KEY AUTO_INCREMENT, message text)");
-
+	
 	// INSERT
 	await conn.query("INSERT INTO t_log SET message = 'Message 1'");
-
+	
 	const result = await conn.queryCol("SELECT message FROM t_log WHERE id = @n", {n: 1}).first();
-
+	
 	// Drop database that i created
 	await conn.query("DROP DATABASE test1");
-
+	
 	assertEquals(result, 'Message 1');
 	console.log(`See log in ${LOG_FILE}`);
 	```
@@ -1446,12 +1443,12 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 	using conn = pool.getConn();
 
 	// CREATE DATABASE
@@ -1650,12 +1647,12 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 
 	const startTime = Date.now();
 
@@ -1676,12 +1673,12 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 
 	const startTime = Date.now();
 
@@ -1709,12 +1706,12 @@
 
 	```ts
 	// To run this example:
-	// export DSN='mysql://root:hello@localhost/tests'
+	// export DSN='mysql://root:hello@localhost/tests?allowPublicKeyRetrieval'
 	// deno run --allow-env --allow-net example.ts
 
 	import {MyPool} from './mod.ts';
 
-	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests');
+	await using pool = new MyPool(Deno.env.get('DSN') || 'mysql://root:hello@localhost/tests?allowPublicKeyRetrieval');
 
 	{	using conn = pool.getConn();
 		await conn.connect();

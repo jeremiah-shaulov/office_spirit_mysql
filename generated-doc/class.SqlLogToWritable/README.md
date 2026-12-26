@@ -3,7 +3,7 @@
 [Documentation Index](../README.md)
 
 ```ts
-import {SqlLogToWritable} from "jsr:@shaulov/office-spirit-mysql@1.0.0"
+import {SqlLogToWritable} from "jsr:@shaulov/office-spirit-mysql@1.0.1"
 ```
 
 ## This class has

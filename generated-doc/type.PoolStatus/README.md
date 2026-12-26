@@ -3,7 +3,7 @@
 [Documentation Index](../README.md)
 
 ```ts
-import {PoolStatus} from "jsr:@shaulov/office-spirit-mysql@1.0.0"
+import {PoolStatus} from "jsr:@shaulov/office-spirit-mysql@1.0.1"
 ```
 
 ## This type has
